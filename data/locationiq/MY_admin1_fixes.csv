@@ -19,6 +19,7 @@ geoname_id,name,latitude,longitude,original_admin1,natural_earth_admin1,location
 13118198,SS2,3.12036,101.62246,MY.14,MY.12,雪兰莪州,MY.12,1.553,accepted,
 13118277,Bandar Utama,3.14818,101.61407,MY.14,MY.12,雪兰莪州,MY.12,1.150,accepted,
 13118370,Mutiara Damansara,3.15724,101.60822,MY.14,MY.12,雪兰莪州,MY.12,1.708,accepted,
+13733635,Taman Chendor Aman,4.18117,103.42201,MY.13,MY.13,彭亨州,MY.06,0.523,rejected,sources_do_not_agree(MY.13->MY.06)
 1732647,Kampung Asap,3.61964,101.90223,MY.12,MY.06,彭亨州,MY.06,10.162,accepted,
 1732923,Kampung Kuala Slim,3.80000,101.36667,MY.07,MY.07,雪兰莪州,MY.12,0.675,rejected,sources_do_not_agree(MY.07->MY.12)
 1732940,Kampung Kuala Kemaman,4.23333,103.45000,MY.00,MY.13,登嘉樓州,MY.13,0.724,rejected,original_code_unknown(MY.00)
