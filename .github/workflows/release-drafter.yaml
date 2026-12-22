@@ -4,15 +4,16 @@ name: Release Drafter
 # 觸發條件
 # --------------------------------------------------------------------------
 # push to main：更新下一版草稿 release（包含已合併 PR 的變更清單）。
-# pull_request_target：對 PR（含 fork）自動上 label，讓草稿分類正確。
+# pull_request：對本 repo 分支的 PR 自動上 label，讓草稿分類正確。
 #   - edited 事件：PR 標題修改後重新觸發 autolabeler，確保 label 與標題一致。
-#   - 使用 pull_request_target 而非 pull_request，使 fork PR 也能被上 label
-#     （pull_request_target 具備寫入 token 權限，故 job 內絕不執行 PR 程式碼）。
+#   - Reason: GitHub 預設在公開 repo 封鎖 pull_request_target，會讓整個
+#     workflow 啟動失敗（startup failure），故改用 pull_request。代價是 fork PR
+#     的 token 只有唯讀權限、無法上 label，需由維護者手動補上。
 on:
   push:
     branches:
       - main
-  pull_request_target:
+  pull_request:
     types:
       - opened
       - reopened
@@ -46,12 +47,15 @@ jobs:
   # 自動上 label（PR 事件時執行）
   # --------------------------------------------------------------------------
   autolabeler:
-    # 僅在 pull_request_target 事件時上 label；push 事件跳過此 job
-    if: github.event_name == 'pull_request_target'
+    # 僅在本 repo 分支的 PR 事件時上 label；push 事件與 fork PR 跳過此 job
+    # Reason: fork PR 的 token 為唯讀，執行只會因權限不足而失敗。
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     permissions:
-      # pull_request_target 具備寫入 token 權限，此 job 僅操作 PR label，
-      # 嚴格限制權限範圍；contents 保持 read 以降低供應鏈攻擊風險。
+      # 此 job 僅操作 PR label，嚴格限制權限範圍；
+      # contents 保持 read 以降低供應鏈攻擊風險。
       contents: read
       pull-requests: write  # 對 PR 新增 label 所需
     steps:

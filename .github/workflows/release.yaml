@@ -180,7 +180,10 @@ jobs:
       - name: Create PR for geodata updates
         if: steps.auto-commit.outputs.changes_detected == 'true'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Reason: 預設 GITHUB_TOKEN 開出的 PR 不會自動執行 on: pull_request 檢查，
+          # 會卡在 main-protection 無法合併（如 #97）。與 auto-update.yaml 相同，
+          # 改用 Fine-grained PAT 建立 PR，讓 PR Checks 與 Rust CI 自動執行。
+          GITHUB_TOKEN: ${{ secrets.AUTO_PR_TOKEN }}
         run: |
           branch="chore/update-meta-data-${{ env.TODAY }}-${{ github.run_id }}-${{ github.run_attempt }}"
           existing=$(gh pr list --head "$branch" --state open --json number --jq 'length')
