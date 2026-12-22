@@ -13,6 +13,18 @@
 
 ---
 
+## [3.3.2] - 2026-12-22
+
+本版本為資料庫例行性更新，並修正自動 PR 無法觸發 CI 檢查的問題。
+
+### Changed
+- **更新馬來西亞（MY）LocationIQ 查詢快取**：納入 `data/locationiq/MY.csv` 例行補查的 45 筆新座標資料。
+
+### Fixed
+- **修正自動 PR 未觸發檢查的工作流問題**：`auto-update.yaml` 改用 `AUTO_PR_TOKEN`（Fine-grained PAT）建立 PR，避免被 GitHub 防迴圈機制擋下而卡在必要檢查未啟動。
+
+---
+
 ## [3.3.1] - 2026-10-09
 
 本版本修正 Immich v3.3.0 的相容性問題。
@@ -342,7 +354,8 @@
 
 特定變更的詳細資訊請參閱 [提交歷史](https://github.com/RxChi1d/immich-geodata-zh-tw/commits/main) 或 [發佈頁面](https://github.com/RxChi1d/immich-geodata-zh-tw/releases)。
 
-[未發佈版本]: https://github.com/RxChi1d/immich-geodata-zh-tw/compare/v3.3.1...HEAD
+[未發佈版本]: https://github.com/RxChi1d/immich-geodata-zh-tw/compare/v3.3.2...HEAD
+[3.3.2]: https://github.com/RxChi1d/immich-geodata-zh-tw/compare/v3.3.1...v3.3.2
 [3.3.1]: https://github.com/RxChi1d/immich-geodata-zh-tw/compare/v3.3.0...v3.3.1
 [3.3.0]: https://github.com/RxChi1d/immich-geodata-zh-tw/compare/v3.2.0...v3.3.0
 [3.2.0]: https://github.com/RxChi1d/immich-geodata-zh-tw/compare/v3.1.0...v3.2.0
