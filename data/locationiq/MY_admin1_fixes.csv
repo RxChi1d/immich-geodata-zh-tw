@@ -166,7 +166,6 @@ geoname_id,name,latitude,longitude,original_admin1,natural_earth_admin1,location
 1771609,Kampung Anak Ayer Lampam,2.65000,102.63333,MY.01,MY.05,森美兰州,MY.05,0.633,accepted,
 1771711,Kampong Alor Badak,5.80000,102.50000,MY.03,MY.13,登嘉樓州,MY.13,0.356,accepted,
 1772215,Jugra,2.81667,101.41667,MY.05,MY.12,雪兰莪州,MY.12,1.063,accepted,
-1777077,Cheras,3.10800,101.72600,MY.12,MY.14,吉隆坡,,2.042,rejected,no_trusted_mapping
 1777560,Changkat Jenehing,5.25000,100.70000,MY.07,MY.02,吉打州,MY.02,0.446,accepted,
 1780846,Batu Empat,3.16667,101.75000,MY.12,MY.14,雪兰莪州,MY.12,0.644,rejected,sources_do_not_agree(MY.14->MY.12)
 1781376,Bangsal,4.98333,115.56667,MY.16,MY.16,砂拉越州,MY.11,2.971,rejected,sources_do_not_agree(MY.16->MY.11)
