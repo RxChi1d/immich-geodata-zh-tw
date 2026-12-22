@@ -166,7 +166,11 @@ jobs:
       - name: Create PR for LocationIQ query cache
         if: steps.auto-commit.outputs.changes_detected == 'true'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Reason: 預設 GITHUB_TOKEN 開出的 PR 不會觸發 on: pull_request 檢查
+          # （GitHub 防迴圈機制），會讓自動 PR 卡在 main-protection 無法合併。
+          # 改用 Fine-grained PAT（僅限本 repo 的 Contents 與 Pull requests 讀寫）
+          # 建立 PR，讓 PR Checks 與 Rust CI 自動執行。
+          GITHUB_TOKEN: ${{ secrets.AUTO_PR_TOKEN }}
         run: |
           # Reason: 進度要合併回 main 才會被下次執行看見——每次 run 都從 main
           # checkout，不會取用未合併的分支。
